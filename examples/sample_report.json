@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-26T21:00:00+08:00",
+  "devices": {
+    "demo-laptop": {
+      "device_id": "demo-laptop",
+      "os": "macos",
+      "arch": "arm64",
+      "last_scanned_at": "2026-12-26T21:00:00+08:00",
+      "harnesses_found": ["codex", "claude-code", "opencode"]
+    },
+    "demo-desktop": {
+      "device_id": "demo-desktop",
+      "os": "windows",
+      "arch": "x86_64",
+      "last_scanned_at": "2026-12-26T20:00:00+08:00",
+      "harnesses_found": ["claude-code", "codex"]
+    }
+  },
+  "buckets": {
+    "demo-laptop|2026-10-12|codex|gpt-5": {
+      "device_id": "demo-laptop",
+      "date": "2026-10-12",
+      "harness": "codex",
+      "model": "gpt-5",
+      "input_tokens": 18200000,
+      "output_tokens": 6400000,
+      "cache_read_tokens": 41000000,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 920000,
+      "messages": 148,
+      "cost_usd": 0.0
+    },
+    "demo-laptop|2026-11-03|claude-code|claude-sonnet": {
+      "device_id": "demo-laptop",
+      "date": "2026-11-03",
+      "harness": "claude-code",
+      "model": "claude-sonnet",
+      "input_tokens": 9400000,
+      "output_tokens": 3100000,
+      "cache_read_tokens": 58000000,
+      "cache_write_tokens": 1200000,
+      "reasoning_tokens": 0,
+      "messages": 92,
+      "cost_usd": 0.0
+    },
+    "demo-desktop|2026-11-28|claude-code|deepseek-flash": {
+      "device_id": "demo-desktop",
+      "date": "2026-11-28",
+      "harness": "claude-code",
+      "model": "deepseek-flash",
+      "input_tokens": 12500000,
+      "output_tokens": 4800000,
+      "cache_read_tokens": 33000000,
+      "cache_write_tokens": 450000,
+      "reasoning_tokens": 0,
+      "messages": 115,
+      "cost_usd": 0.0
+    },
+    "demo-laptop|2026-12-18|opencode|qwen-coder": {
+      "device_id": "demo-laptop",
+      "date": "2026-12-18",
+      "harness": "opencode",
+      "model": "qwen-coder",
+      "input_tokens": 420000,
+      "output_tokens": 180000,
+      "cache_read_tokens": 1600000,
+      "cache_write_tokens": 120000,
+      "reasoning_tokens": 0,
+      "messages": 36,
+      "cost_usd": 0.42
+    }
+  },
+  "handoff": {
+    "version": 1,
+    "history": [
+      {
+        "device_id": "demo-desktop",
+        "action": "scan",
+        "timestamp": "2026-12-26T20:00:00+08:00",
+        "buckets_updated": 1
+      },
+      {
+        "device_id": "demo-laptop",
+        "action": "scan",
+        "timestamp": "2026-12-26T21:00:00+08:00",
+        "buckets_updated": 3
+      }
+    ]
+  }
+}

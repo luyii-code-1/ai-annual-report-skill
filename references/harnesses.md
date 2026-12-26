@@ -15,6 +15,6 @@ Probe only directories that exist. Record missing harnesses silently or as `not_
 
 ## Handoff Prompt Template (for the Next Computer)
 
-Copy `ai_annual_report.json` to the next machine and tell your AI agent:
+Either click **「一键复制（指令 + JSON 报表）」** inside `annual_ai_report.html`, or copy `ai_annual_report.json` to the next machine and paste:
 
-> 使用 `ai-annual-report` Skill，读取当前目录的 `ai_annual_report.json` 做 handoff 接续。请扫描这台电脑的本地 Harness（使用新的 `--device-id` 名称），幂等合并到同一个 JSON 文件，并重新生成 B 站风格的 `annual_ai_report.html`。
+> 请从公开仓库 https://github.com/luyii-code-1/ai-annual-report-skill 读取 `SKILL.md`，基于随附的 `ai_annual_report.json` 做 handoff 续接：扫描本机所有 Harness（使用新的 `device_id`），幂等合并后重新生成中文单位的液态玻璃 B 站风格年度报告 `annual_ai_report.html`。
