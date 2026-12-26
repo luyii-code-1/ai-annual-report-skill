@@ -1,9 +1,9 @@
-# Personal generated reports (never commit real usage data)
-ai_annual_report.json
-token_report.json
-merged*.json
-annual_ai_report.html
-demo_annual_report.html
+# Personal generated reports at repo root (never commit real usage data)
+/ai_annual_report.json
+/token_report.json
+/merged*.json
+/annual_ai_report.html
+/demo_annual_report.html
 __pycache__/
 *.pyc
 *.log
