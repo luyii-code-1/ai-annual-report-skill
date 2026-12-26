@@ -44,7 +44,9 @@ python3 scripts/generate_report.py ai_annual_report.json --html-out annual_ai_re
 ```
 Key qualities guaranteed by `templates/annual_ai_report.html`:
 - **Chinese Units & Copy**: `亿` (`>= 10^8`) and `万` (`>= 10^4`), Chinese dates (`YYYY年M月D日`), currency in `美元` when recorded cost > 0.
-- **Liquid Glass Aesthetics**: Airy bright iridescent daylight glass default (`浅色`) with a one-click `柔夜` twilight glass toggle, flowing organic morphing mesh blobs, multi-layer `backdrop-filter: blur(28px) saturate(190%)`, specular rim highlights, mouse-tracking sheen, and ambient bubble canvas.
+- **Editorial Liquid Glass Palette** (`宣纸` light default / `墨夜` warm charcoal toggle):
+  - Inspired by Swiss/Dieter Rams functionalism × Japanese traditional colors (`#F7F3EC` warm ivory canvas, `#1F2124` sumi charcoal ink, `#C75B3C` terracotta vermilion focal accent, `#2F5061` indigo slate, `#6F8273` sage, `#B8863B` warm ochre).
+  - Multi-layer frosted liquid glass (`backdrop-filter: blur(26px) saturate(145%)`), subtle specular inner rims, painterly low-saturation morphing background washes, mouse-tracking sheen, and warm paper dust canvas.
 - **Motion & Interactivity**: Vertical `scroll-snap` 8-slide deck, optional `弹幕` layer, staggered reveal animations, count-up hero numbers, interactive SVG donut chart, champion Harness spotlight, Top 10 models with `冠/亚/季` badges & metric toggle, SVG monthly bar+line+area chart, 7-row weekly calendar heatmap (`活跃区间 / 完整年度`), 3D-tilt holographic persona card + PNG poster download.
 - **Complete Bidirectional Handoff**:
   - **导入**: Drag-and-drop / multi-file `.json` import **plus** paste-to-merge drawer (automatically extracts fenced ```` ```json ```` blocks).
