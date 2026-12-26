@@ -1,0 +1,7 @@
+# Personal generated reports (never commit real usage data)
+ai_annual_report.json
+token_report.json
+merged*.json
+annual_ai_report.html
+*.log
+.DS_Store
