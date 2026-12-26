@@ -52,3 +52,6 @@
 3. **Bucket key invariant**: Every key in `buckets` must equal `{device_id}|{date}|{harness}|{model}`.
 4. **Total tokens formula**: `input_tokens + output_tokens + cache_read_tokens + cache_write_tokens + reasoning_tokens`.
 5. **Privacy invariant**: Do not include prompts, message bodies, API keys, or local workspace paths in any field.
+6. **Handoff action values**: `"scan"`, `"merge"`, `"remove"`, `"export"`.
+7. **Chinese display units**: When rendering reports, convert magnitudes to `亿` (`>= 10^8`) and `万` (`>= 10^4`) while keeping exact raw integers inside JSON buckets.
+8. **Bidirectional browser handoff**: Embed JSON inside `<script id="report-data" type="application/json">` so the HTML supports both importing multiple JSON files and exporting the merged `ai_annual_report.json` or a refreshed standalone `annual_ai_report.html`.
