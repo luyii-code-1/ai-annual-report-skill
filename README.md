@@ -4,7 +4,7 @@ An open, zero-dependency Agent Skill that guides any AI coding assistant to:
 
 1. **Scan local AI Harnesses** (`Claude Code`, `Codex`, `OpenCode`, `Antigravity`, `DeepSeek Harness`, `Workbuddy`, `Grok Build`, `Cline / Pi`, etc.) for aggregated token usage.
 2. **Maintain an idempotent multi-machine JSON report** (`ai_annual_report.json`) keyed by `{device_id}|{YYYY-MM-DD}|{harness}|{model}` with **handoff continuation** support.
-3. **Generate an editorial Liquid Glass Annual AI Report** (`annual_ai_report.html`) — a self-contained single-file HTML story in a warm ivory & vermilion editorial palette (`宣纸` / `墨夜` toggle, inspired by Swiss functionalism and Japanese traditional colors), with Chinese units (`亿` / `万`), vertical scroll-snap slides, optional ambient danmaku, animated SVG donut & monthly trend chart, weekly calendar heatmap, 3D-tilt persona card with PNG share poster, and bidirectional handoff (import/paste + export JSON/HTML + one-click copy prompt **with embedded JSON report**).
+3. **Generate an editorial Liquid Glass Annual AI Report** (`annual_ai_report.html`) — a self-contained single-file HTML story in a warm ivory & vermilion editorial palette (`宣纸` / `墨夜` toggle), with Chinese units (`亿` / `万`), vertical scroll-snap slides, optional ambient danmaku, animated SVG donut, Top 10 models with minimal ordinal indices (`01`/`02`/`03`), **API model billing & cache-savings calculator** (built-in 2026 official rates + live OpenRouter API sync + `¥/$` toggle + inline editable overrides), monthly trend chart, weekly calendar heatmap, 3D-tilt persona card with PNG share poster, and bidirectional handoff (import/paste + export JSON/HTML + one-click copy prompt **with embedded JSON report**).
 
 ## One-Command Quick Start
 
