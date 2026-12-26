@@ -10,6 +10,18 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_TEMPLATE = ROOT / "templates" / "annual_ai_report.html"
 
 
+def bucket_total(b: dict) -> int:
+    inp = b.get("input_tokens", 0) or 0
+    out = b.get("output_tokens", 0) or 0
+    cr = b.get("cache_read_tokens", 0) or 0
+    cw = b.get("cache_write_tokens", 0) or 0
+    reas = b.get("reasoning_tokens", 0) or 0
+    if b.get("harness") == "codex":
+        # Codex input_tokens already includes cached_input_tokens; output_tokens already includes reasoning_output_tokens
+        return max(inp, cr) + out + cw
+    return inp + out + cr + cw + reas
+
+
 def merge_reports(base: dict, incoming: dict) -> dict:
     out = {
         "schema_version": base.get("schema_version", 1),
@@ -21,6 +33,16 @@ def merge_reports(base: dict, incoming: dict) -> dict:
             "history": list(base.get("handoff", {}).get("history", [])),
         },
     }
+    seen_hist = {
+        f"{h.get('device_id')}|{h.get('action')}|{h.get('timestamp')}"
+        for h in out["handoff"]["history"]
+    }
+    for h in incoming.get("handoff", {}).get("history", []):
+        key = f"{h.get('device_id')}|{h.get('action')}|{h.get('timestamp')}"
+        if key not in seen_hist:
+            seen_hist.add(key)
+            out["handoff"]["history"].append(h)
+
     for dev_id, meta in incoming.get("devices", {}).items():
         existing = out["devices"].get(dev_id)
         if not existing or meta.get("last_scanned_at", "") >= existing.get("last_scanned_at", ""):
@@ -69,14 +91,7 @@ def main() -> None:
         print(f"JSON written: {args.json_out} ({args.json_out.stat().st_size} bytes)")
 
     render_html(merged, args.template, args.html_out)
-    total = sum(
-        b.get("input_tokens", 0)
-        + b.get("output_tokens", 0)
-        + b.get("cache_read_tokens", 0)
-        + b.get("cache_write_tokens", 0)
-        + b.get("reasoning_tokens", 0)
-        for b in merged["buckets"].values()
-    )
+    total = sum(bucket_total(b) for b in merged["buckets"].values())
     print(f"HTML written: {args.html_out} ({args.html_out.stat().st_size} bytes) | devices={len(merged['devices'])} | total={total:,}")
 
 

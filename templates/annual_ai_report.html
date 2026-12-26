@@ -1681,7 +1681,18 @@
   function clearCountTimers() { while (countTimers.length) cancelAnimationFrame(countTimers.pop()); }
 
   /* ---------- Aggregation & Merge ---------- */
+  function bucketUncachedInput(b) {
+    const inp = b.input_tokens || 0;
+    const cr = b.cache_read_tokens || 0;
+    return b.harness === "codex" ? Math.max(0, inp - cr) : inp;
+  }
   function bucketTotal(b) {
+    if (b.harness === "codex") {
+      // Codex input_tokens includes cached_input_tokens; reasoning_output_tokens is inside output_tokens
+      return Math.max(b.input_tokens || 0, b.cache_read_tokens || 0) +
+             (b.output_tokens || 0) +
+             (b.cache_write_tokens || 0);
+    }
     return (b.input_tokens || 0) + (b.output_tokens || 0) +
            (b.cache_read_tokens || 0) + (b.cache_write_tokens || 0) +
            (b.reasoning_tokens || 0);
@@ -1765,7 +1776,7 @@
   function aggregate() {
     const buckets = Object.values(currentReport.buckets || {});
     const devices = Object.values(currentReport.devices || {});
-    let total = 0, input = 0, output = 0, cacheRead = 0, cacheWrite = 0, reasoning = 0, msgs = 0, cost = 0, estCostUSD = 0, estSavedUSD = 0;
+    let total = 0, input = 0, output = 0, cacheRead = 0, cacheWrite = 0, reasoning = 0, extraReasoning = 0, msgs = 0, cost = 0, estCostUSD = 0, estSavedUSD = 0;
     const byHarness = {}, byModel = {}, byDay = {}, byMonth = {}, byDevice = {};
     const detectedOnly = new Set();
 
@@ -1776,13 +1787,15 @@
     }
     for (const b of buckets) {
       const t = bucketTotal(b);
+      const uin = bucketUncachedInput(b);
       const bc = bucketCostUSD(b);
       total += t;
-      input += b.input_tokens || 0;
+      input += uin;
       output += b.output_tokens || 0;
       cacheRead += b.cache_read_tokens || 0;
       cacheWrite += b.cache_write_tokens || 0;
       reasoning += b.reasoning_tokens || 0;
+      if (b.harness !== "codex") extraReasoning += b.reasoning_tokens || 0;
       msgs += b.messages || 0;
       cost += b.cost_usd || 0;
       estCostUSD += bc.cost;
@@ -1794,7 +1807,7 @@
       byModel[b.model].total += t;
       byModel[b.model].output += b.output_tokens || 0;
       byModel[b.model].cache += (b.cache_read_tokens || 0) + (b.cache_write_tokens || 0);
-      byModel[b.model].input += b.input_tokens || 0;
+      byModel[b.model].input += uin;
       byModel[b.model].cost += bc.cost;
       byModel[b.model].saved += bc.saved;
 
@@ -1814,7 +1827,7 @@
     const peakEntry = Object.entries(byDay).sort((a, b) => b[1].total - a[1].total)[0] || ["", { total: 0 }];
     return {
       buckets, devices, total, input, output, cacheRead, cacheWrite, cache: cacheRead + cacheWrite,
-      reasoning, msgs, cost, estCostUSD, estSavedUSD, byHarness, byModel, byDay, byMonth, byDevice,
+      reasoning, extraReasoning, msgs, cost, estCostUSD, estSavedUSD, byHarness, byModel, byDay, byMonth, byDevice,
       detectedOnly: Array.from(detectedOnly).filter(n => !byHarness[n]),
       sortedDays, year, streak, peakDate: peakEntry[0], peakVal: peakEntry[1].total,
       harnessList: Object.entries(byHarness).sort((a, b) => b[1] - a[1]),
@@ -1873,7 +1886,7 @@
       { label: "输入", val: a.input, color: colors[1] },
       { label: "输出", val: a.output, color: colors[0] },
       { label: "缓存写入", val: a.cacheWrite, color: colors[3] },
-      { label: "深度思考", val: a.reasoning, color: colors[4] }
+      { label: "深度思考", val: a.extraReasoning, color: colors[4] }
     ].filter(s => s.val > 0);
     const r = 82, c = 2 * Math.PI * r;
     let offset = 0;

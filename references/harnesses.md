@@ -4,11 +4,13 @@ Probe only directories that exist. Record missing harnesses silently or as `not_
 
 | Harness | Typical macOS / Linux Paths | Typical Windows Paths | Format & Token Fields |
 | :--- | :--- | :--- | :--- |
-| **Claude Code** | `~/.claude/projects/**/*.jsonl` | `%USERPROFILE%\.claude\projects\**\*.jsonl` | JSONL; `message.usage`: `input_tokens`, `output_tokens`, `cache_read_input_tokens`, `cache_creation_input_tokens`; model in `message.model`; date from `timestamp`. |
-| **Codex** | `~/.codex/sessions/**/*.jsonl` | `%USERPROFILE%\.codex\sessions\**\*.jsonl` | JSONL; `payload.info.last_token_usage` or `payload.usage`: `input_tokens`, `output_tokens`, `cached_input_tokens`, `reasoning_output_tokens`; track model from `payload.model` / `model`. |
+| **Claude Code** | `~/.claude/projects/**/*.jsonl` | `%USERPROFILE%\.claude\projects\**\*.jsonl` | JSONL; deduplicate streaming chunks/copies globally by `message.id` (take max per field); `message.usage`: `input_tokens`, `output_tokens`, `cache_read_input_tokens`, `cache_creation_input_tokens`. |
+| **Codex** | `~/.codex/sessions/**/*.jsonl(.zst)` | `%USERPROFILE%\.codex\sessions\**\*.jsonl(.zst)` | JSONL (and `.jsonl.zst` in `sessions` / `archived_sessions`); prefer `token_usage_record` (deduped by `response_id`, explicit `payload.model`) to avoid 2x counting with `event_msg/token_count`; `input_tokens` includes `cached_input_tokens` and `output_tokens` includes `reasoning_output_tokens`. |
 | **OpenCode** | `~/.local/share/opencode/opencode.db` | `%LOCALAPPDATA%\opencode\opencode.db` | SQLite (`message` table, `data` JSON where `role == "assistant"`): `tokens.input`, `tokens.output`, `tokens.reasoning`, `tokens.cache.read`, `tokens.cache.write`, `modelID`, `cost`, `time.created` (ms). |
-| **Antigravity** | `~/.gemini/antigravity/` | `%USERPROFILE%\.gemini\antigravity\` | `conversation_summaries.db` tracks conversations/steps; mark as `detected` if no explicit token column is present. |
-| **DeepSeek Harness** | `~/Library/Application Support/DeepSeek Harness`, `~/.deepseek` | `%APPDATA%\DeepSeek Harness`, `%USERPROFILE%\.deepseek` | Inspect local logs/DB if present; otherwise mark as `detected`. |
+| **Antigravity** | `~/.gemini/antigravity/` | `%USERPROFILE%\.gemini\antigravity\` | `conversation_summaries.db` tracks conversations/steps; mark as `detected` unless read via `--from-cc-switch`. |
+| **DeepSeek Harness** | `~/Library/Application Support/DeepSeek Harness`, `~/.deepseek`, `~/.dsh` | `%APPDATA%\DeepSeek Harness`, `%APPDATA%\@deepseek-ai\dsh-desktop`, `%USERPROFILE%\.dsh` | `.jsonl.zstd` sessions; mark as `detected` unless read via `--from-cc-switch`. |
+| **OpenClaw** | `~/.openclaw/agents` | `%USERPROFILE%\.openclaw\agents` | Inspect local logs if non-zero tokens exist; otherwise mark as `detected`. |
+| **CC Switch (optional)** | `~/.cc-switch/cc-switch.db` | `%USERPROFILE%\.cc-switch\cc-switch.db` | Pass `--from-cc-switch` to `scan_local.py` to read `usage_daily_rollups` + `proxy_request_logs` (deduped via `input_token_semantics`, preserving compressed/archived/historical sessions). |
 | **Workbuddy** | `~/.workbuddy` | `%USERPROFILE%\.workbuddy` | Inspect local logs/JSON if present. |
 | **Grok Build** | `~/.grok`, `~/.grok-build` | `%USERPROFILE%\.grok` | Inspect local logs/JSON if present. |
 | **Cline / Pi** | `~/.cline`, `~/.pi` | `%USERPROFILE%\.cline`, `%USERPROFILE%\.pi` | Inspect local logs/JSON if present. |

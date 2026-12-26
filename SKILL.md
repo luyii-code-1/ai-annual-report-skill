@@ -27,7 +27,8 @@ Check whether the user provided an existing `ai_annual_report.json` file or past
 - If **no**: initialize a new report following `references/schema.md`.
 
 ### Step 2: Discover & Scan Local Harnesses
-Run `scripts/scan_local.py --out ai_annual_report.json --device-id <unique-name>` (or scan manually using `references/harnesses.md`).
+Run `scripts/scan_local.py --out ai_annual_report.json --device-id <unique-name>` (or pass `--from-cc-switch` to read `~/.cc-switch/cc-switch.db` directly when available, respecting `input_token_semantics`).
+- Deduplicates Claude Code streaming/copied lines by `message.id` and Codex `token_usage_record` by `response_id` (also supports `.jsonl.zst` when `zstandard` or `zstd` CLI is installed).
 - Probe only directories that exist; never invent paths or guess missing token counts.
 - Collect **only aggregated numeric stats** (no prompts, message bodies, API keys, or local workspace paths).
 
