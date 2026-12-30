@@ -5,128 +5,130 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>2026 年度 AI 报告</title>
 <style>
-  /* Master Editorial Liquid Glass Palette: Warm Ivory (胡粉/宣纸) · Sumi (墨色) · Terracotta (陶朱) · Indigo Slate (黛蓝) · Sage (苔青) */
+  /* Chinese Heritage Editorial Liquid Glass Palette: 宣纸 · 松烟墨 · 宫墙红 · 胭脂 · 黛蓝 · 苔青 · 洒金 */
   :root,
   [data-theme="light"] {
-    --page-bg: linear-gradient(148deg, #f7f3ec 0%, #f1ebe1 46%, #ece8e0 100%);
-    --glass-bg: linear-gradient(145deg, rgba(255, 253, 249, 0.72) 0%, rgba(248, 244, 237, 0.44) 60%, rgba(255, 252, 246, 0.6) 100%);
-    --glass-card: linear-gradient(155deg, rgba(255, 253, 249, 0.78) 0%, rgba(247, 242, 234, 0.48) 100%);
-    --glass-hud: rgba(252, 249, 243, 0.68);
-    --glass-hover: rgba(255, 253, 249, 0.92);
-    --glass-border: rgba(255, 255, 255, 0.86);
+    --page-bg: linear-gradient(150deg, #f9f4ee 0%, #f5efe6 48%, #f0ebe2 100%);
+    --glass-bg: linear-gradient(145deg, rgba(255, 253, 250, 0.76) 0%, rgba(249, 244, 238, 0.48) 60%, rgba(255, 252, 247, 0.64) 100%);
+    --glass-card: linear-gradient(155deg, rgba(255, 253, 250, 0.82) 0%, rgba(248, 243, 236, 0.52) 100%);
+    --glass-hud: rgba(252, 248, 243, 0.72);
+    --glass-hover: rgba(255, 253, 250, 0.94);
+    --glass-border: rgba(255, 255, 255, 0.88);
     --glass-hairline: rgba(31, 33, 36, 0.085);
     --glass-shadow:
-      0 20px 48px rgba(42, 34, 24, 0.075),
-      0 2px 8px rgba(42, 34, 24, 0.035),
+      0 20px 48px rgba(42, 30, 24, 0.075),
+      0 2px 8px rgba(42, 30, 24, 0.035),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
-      inset 0 -1px 2px rgba(42, 34, 24, 0.03);
+      inset 0 -1px 2px rgba(42, 30, 24, 0.03);
     --card-shadow:
-      0 8px 24px rgba(42, 34, 24, 0.055),
-      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      0 8px 24px rgba(42, 30, 24, 0.052),
+      inset 0 1px 0 rgba(255, 255, 255, 0.92);
     --text: #1f2124;
-    --muted: #52565e;
-    --dim: #7b8089;
-    --track: rgba(31, 33, 36, 0.075);
-    --grid-dot: rgba(31, 33, 36, 0.065);
-    --code-bg: rgba(243, 237, 226, 0.78);
+    --muted: #51555e;
+    --dim: #797e87;
+    --track: rgba(31, 33, 36, 0.072);
+    --grid-dot: rgba(31, 33, 36, 0.06);
+    --code-bg: rgba(243, 236, 227, 0.82);
     --code-text: #2a2d32;
-    --tooltip-bg: rgba(255, 253, 249, 0.96);
+    --tooltip-bg: rgba(255, 253, 250, 0.96);
     --tooltip-text: #1f2124;
-    --dm-bg: rgba(255, 253, 249, 0.66);
-    --dm-border: rgba(31, 33, 36, 0.09);
-    --dm-text: rgba(54, 58, 66, 0.68);
-    --orb-opacity: 0.48;
+    --dm-bg: rgba(255, 253, 250, 0.68);
+    --dm-border: rgba(31, 33, 36, 0.085);
+    --dm-text: rgba(52, 56, 64, 0.68);
+    --orb-opacity: 0.44;
     --donut-bg: rgba(31, 33, 36, 0.07);
-    --heat-empty: rgba(31, 33, 36, 0.055);
-    --heat-l1: #eed3c4;
-    --heat-l2: #dfa38a;
-    --heat-l3: #cc6f50;
-    --heat-l4: #9c3d22;
-    --accent: #c75b3c;
-    --accent-hover: #b14a2e;
-    --accent-soft: rgba(199, 91, 60, 0.12);
-    --indigo: #2f5061;
-    --sage: #6f8273;
+    --heat-empty: rgba(31, 33, 36, 0.052);
+    --heat-l1: #f2dad4;
+    --heat-l2: #dc9a90;
+    --heat-l3: #bd4c40;
+    --heat-l4: #8d1b14;
+    --accent: #aa2116;
+    --accent-hover: #8d1b14;
+    --accent-soft: rgba(170, 33, 22, 0.1);
+    --rouge: #9d2933;
+    --indigo: #425066;
+    --sage: #5f7a70;
     --ochre: #b8863b;
-    --umber: #8c5e58;
-    --seal-text: #fffaf4;
+    --umber: #7c5658;
+    --seal-text: #fff9f4;
     --champ-bg:
-      radial-gradient(circle at 12% 10%, rgba(199, 91, 60, 0.11), transparent 56%),
-      radial-gradient(circle at 88% 88%, rgba(47, 80, 97, 0.1), transparent 58%),
-      linear-gradient(148deg, rgba(255, 253, 249, 0.86), rgba(244, 238, 229, 0.56));
+      radial-gradient(circle at 12% 10%, rgba(170, 33, 22, 0.1), transparent 56%),
+      radial-gradient(circle at 88% 88%, rgba(66, 80, 102, 0.1), transparent 58%),
+      linear-gradient(148deg, rgba(255, 253, 250, 0.88), rgba(246, 240, 233, 0.58));
     --persona-bg:
-      radial-gradient(circle at 14% 12%, rgba(199, 91, 60, 0.12), transparent 54%),
-      radial-gradient(circle at 88% 86%, rgba(111, 130, 115, 0.14), transparent 56%),
-      linear-gradient(142deg, rgba(255, 253, 249, 0.88), rgba(243, 237, 226, 0.62));
-    --badge-bg: rgba(255, 253, 249, 0.72);
-    --progress-bg: linear-gradient(90deg, #2f5061, #c75b3c);
-    --slide-orb-1: #e6c6b0;
-    --slide-orb-2: #c4d0c7;
-    --slide-orb-3: #c3cfd9;
-    --stroke-cut: #f7f3ec;
+      radial-gradient(circle at 14% 12%, rgba(170, 33, 22, 0.11), transparent 54%),
+      radial-gradient(circle at 88% 86%, rgba(95, 122, 112, 0.12), transparent 56%),
+      linear-gradient(142deg, rgba(255, 253, 250, 0.9), rgba(244, 238, 230, 0.64));
+    --badge-bg: rgba(255, 253, 250, 0.76);
+    --progress-bg: linear-gradient(90deg, #425066, #aa2116);
+    --slide-orb-1: #e5c3bc;
+    --slide-orb-2: #c5d1cc;
+    --slide-orb-3: #c5ceda;
+    --stroke-cut: #f9f4ee;
     --radius-lg: 24px;
     --radius-md: 16px;
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  /* Warm Charcoal Soft Night Theme (墨夜) */
+  /* Warm Ink Night Theme (墨夜 · 宫墙绛红) */
   [data-theme="twilight"] {
-    --page-bg: linear-gradient(148deg, #1b1c20 0%, #232227 50%, #1d2226 100%);
-    --glass-bg: linear-gradient(145deg, rgba(255, 250, 242, 0.085) 0%, rgba(255, 250, 242, 0.035) 100%);
-    --glass-card: linear-gradient(155deg, rgba(255, 250, 242, 0.08) 0%, rgba(255, 250, 242, 0.03) 100%);
-    --glass-hud: rgba(34, 34, 39, 0.66);
-    --glass-hover: rgba(255, 250, 242, 0.14);
-    --glass-border: rgba(255, 248, 238, 0.16);
-    --glass-hairline: rgba(255, 248, 238, 0.09);
+    --page-bg: linear-gradient(150deg, #191a1e 0%, #222126 52%, #1b1f25 100%);
+    --glass-bg: linear-gradient(145deg, rgba(255, 249, 242, 0.085) 0%, rgba(255, 249, 242, 0.035) 100%);
+    --glass-card: linear-gradient(155deg, rgba(255, 249, 242, 0.08) 0%, rgba(255, 249, 242, 0.03) 100%);
+    --glass-hud: rgba(32, 32, 38, 0.68);
+    --glass-hover: rgba(255, 249, 242, 0.14);
+    --glass-border: rgba(255, 248, 239, 0.16);
+    --glass-hairline: rgba(255, 248, 239, 0.095);
     --glass-shadow:
       0 24px 56px rgba(0, 0, 0, 0.36),
-      inset 0 1px 0 rgba(255, 248, 238, 0.18),
+      inset 0 1px 0 rgba(255, 248, 239, 0.18),
       inset 0 -1px 2px rgba(0, 0, 0, 0.16);
     --card-shadow:
       0 10px 28px rgba(0, 0, 0, 0.24),
-      inset 0 1px 0 rgba(255, 248, 238, 0.12);
-    --text: #f3ede4;
-    --muted: #b0aaa0;
-    --dim: #847f77;
-    --track: rgba(243, 237, 228, 0.1);
-    --grid-dot: rgba(243, 237, 228, 0.06);
-    --code-bg: rgba(14, 15, 18, 0.48);
-    --code-text: #e6dfd5;
-    --tooltip-bg: rgba(30, 30, 35, 0.95);
-    --tooltip-text: #f3ede4;
-    --dm-bg: rgba(255, 248, 238, 0.07);
-    --dm-border: rgba(255, 248, 238, 0.13);
-    --dm-text: rgba(243, 237, 228, 0.6);
-    --orb-opacity: 0.24;
-    --donut-bg: rgba(243, 237, 228, 0.09);
-    --heat-empty: rgba(243, 237, 228, 0.065);
-    --heat-l1: #5a382d;
-    --heat-l2: #8e4d38;
-    --heat-l3: #c76747;
-    --heat-l4: #e79372;
-    --accent: #df7a58;
-    --accent-hover: #eb8c6b;
-    --accent-soft: rgba(223, 122, 88, 0.16);
-    --indigo: #7aa3b8;
-    --sage: #93aa96;
-    --ochre: #d4a85e;
-    --umber: #b88881;
-    --seal-text: #1b1715;
+      inset 0 1px 0 rgba(255, 248, 239, 0.12);
+    --text: #f4eee6;
+    --muted: #b2aba2;
+    --dim: #868078;
+    --track: rgba(244, 238, 230, 0.1);
+    --grid-dot: rgba(244, 238, 230, 0.06);
+    --code-bg: rgba(14, 15, 18, 0.5);
+    --code-text: #e7e0d6;
+    --tooltip-bg: rgba(29, 29, 34, 0.96);
+    --tooltip-text: #f4eee6;
+    --dm-bg: rgba(255, 248, 239, 0.075);
+    --dm-border: rgba(255, 248, 239, 0.13);
+    --dm-text: rgba(244, 238, 230, 0.62);
+    --orb-opacity: 0.25;
+    --donut-bg: rgba(244, 238, 230, 0.09);
+    --heat-empty: rgba(244, 238, 230, 0.065);
+    --heat-l1: #542825;
+    --heat-l2: #8a322b;
+    --heat-l3: #bf493c;
+    --heat-l4: #e07668;
+    --accent: #d85a4a;
+    --accent-hover: #e47061;
+    --accent-soft: rgba(216, 90, 74, 0.18);
+    --rouge: #c95863;
+    --indigo: #7f97b4;
+    --sage: #8da99d;
+    --ochre: #d6ac63;
+    --umber: #b4888b;
+    --seal-text: #fff9f4;
     --champ-bg:
-      radial-gradient(circle at 12% 10%, rgba(223, 122, 88, 0.18), transparent 56%),
-      radial-gradient(circle at 88% 88%, rgba(122, 163, 184, 0.14), transparent 58%),
-      linear-gradient(148deg, rgba(255, 250, 242, 0.095), rgba(255, 250, 242, 0.035));
+      radial-gradient(circle at 12% 10%, rgba(216, 90, 74, 0.18), transparent 56%),
+      radial-gradient(circle at 88% 88%, rgba(127, 151, 180, 0.15), transparent 58%),
+      linear-gradient(148deg, rgba(255, 249, 242, 0.095), rgba(255, 249, 242, 0.035));
     --persona-bg:
-      radial-gradient(circle at 14% 12%, rgba(223, 122, 88, 0.18), transparent 54%),
-      radial-gradient(circle at 88% 86%, rgba(147, 170, 150, 0.16), transparent 56%),
-      linear-gradient(142deg, rgba(255, 250, 242, 0.095), rgba(255, 250, 242, 0.035));
-    --badge-bg: rgba(255, 248, 238, 0.09);
-    --progress-bg: linear-gradient(90deg, #7aa3b8, #df7a58);
-    --slide-orb-1: #7a4232;
-    --slide-orb-2: #3a4f46;
-    --slide-orb-3: #2f4352;
-    --stroke-cut: #1f2025;
+      radial-gradient(circle at 14% 12%, rgba(216, 90, 74, 0.18), transparent 54%),
+      radial-gradient(circle at 88% 86%, rgba(141, 169, 157, 0.16), transparent 56%),
+      linear-gradient(142deg, rgba(255, 249, 242, 0.095), rgba(255, 249, 242, 0.035));
+    --badge-bg: rgba(255, 248, 239, 0.09);
+    --progress-bg: linear-gradient(90deg, #7f97b4, #d85a4a);
+    --slide-orb-1: #6b2621;
+    --slide-orb-2: #354741;
+    --slide-orb-3: #2e3b4e;
+    --stroke-cut: #1e1f24;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -311,8 +313,9 @@
   }
   .hud-btn {
     appearance: none;
+    height: 34px;
     color: var(--text);
-    padding: 7px 13px;
+    padding: 0 13px;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
@@ -327,7 +330,46 @@
     color: var(--stroke-cut);
     border-color: var(--text);
   }
-  .hud-icon-btn { padding: 7px 11px; }
+  /* Unified compact Fluent chevron stepper */
+  .hud-stepper {
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    padding: 2px;
+    gap: 1px;
+  }
+  .step-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, opacity 0.18s ease, transform 0.16s ease;
+  }
+  .step-btn:hover:not(:disabled) { background: var(--glass-hover); color: var(--accent); }
+  .step-btn:active:not(:disabled) { transform: scale(0.92); }
+  .step-btn:disabled { opacity: 0.28; cursor: default; }
+  .step-btn svg { width: 16px; height: 16px; display: block; }
+  .step-count {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    padding: 0 5px;
+    min-width: 44px;
+    text-align: center;
+    user-select: none;
+    border-left: 1px solid var(--glass-hairline);
+    border-right: 1px solid var(--glass-hairline);
+    line-height: 16px;
+  }
 
   /* Right Side Capsule Navigation */
   .side-nav {
@@ -381,14 +423,14 @@
     background: var(--accent);
   }
 
-  /* Scroll-Snap Deck */
+  /* Scroll-Snap Deck (proximity allows tall slides to scroll naturally without bouncing) */
   .deck {
     position: relative;
     z-index: 5;
     height: 100vh;
     height: 100dvh;
     overflow-y: auto;
-    scroll-snap-type: y mandatory;
+    scroll-snap-type: y proximity;
     scroll-behavior: smooth;
   }
   .deck::-webkit-scrollbar { width: 0; height: 0; }
@@ -397,7 +439,6 @@
     min-height: 100vh;
     min-height: 100dvh;
     scroll-snap-align: start;
-    scroll-snap-stop: always;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -567,7 +608,7 @@
     font-weight: 700;
     background: var(--accent);
     color: var(--seal-text);
-    box-shadow: 0 10px 26px rgba(199, 91, 60, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    box-shadow: 0 10px 26px rgba(170, 33, 22, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.3);
     transition: transform 0.24s var(--ease-spring), background 0.2s;
   }
   .cover-cta:hover .cta-btn { transform: translateY(-2px); background: var(--accent-hover); }
@@ -721,7 +762,7 @@
   .rank-1 {
     color: var(--accent);
     background: var(--accent-soft);
-    border-color: rgba(199, 91, 60, 0.34);
+    border-color: color-mix(in srgb, var(--accent) 34%, transparent);
   }
   .rank-2 {
     color: var(--indigo);
@@ -844,7 +885,7 @@
     background: var(--track);
     white-space: nowrap;
   }
-  .src-tag.api { color: var(--indigo); background: rgba(47, 80, 97, 0.12); }
+  .src-tag.api { color: var(--indigo); background: color-mix(in srgb, var(--indigo) 12%, transparent); }
   .src-tag.custom { color: var(--accent); background: var(--accent-soft); }
   .billing-note {
     margin-top: 10px;
@@ -1002,14 +1043,14 @@
     border: 1px solid var(--accent);
     background: var(--accent);
     color: var(--seal-text);
-    box-shadow: 0 8px 22px rgba(199, 91, 60, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    box-shadow: 0 8px 22px rgba(170, 33, 22, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.26);
   }
   .btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
   .btn-indigo {
     border: 1px solid var(--indigo);
     background: var(--indigo);
     color: #f6f2eb;
-    box-shadow: 0 8px 20px rgba(47, 80, 97, 0.2);
+    box-shadow: 0 8px 20px rgba(66, 80, 102, 0.2);
   }
   .btn-indigo:hover { opacity: 0.92; }
   .btn-sm { padding: 5px 11px; font-size: 12px; border-radius: 9px; }
@@ -1017,7 +1058,7 @@
   /* Slide 8: Handoff Hub */
   .handoff-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 16px; margin-top: 20px; }
   .drop-zone {
-    border: 1.5px dashed rgba(47, 80, 97, 0.35);
+    border: 1.5px dashed color-mix(in srgb, var(--indigo) 38%, transparent);
     border-radius: 18px;
     padding: 24px 18px;
     text-align: center;
@@ -1192,8 +1233,19 @@
       <button class="hud-pill hud-btn" id="themeToggle" type="button" title="切换宣纸 / 墨夜配色">墨夜</button>
       <button class="hud-pill hud-btn active" id="dmToggle" type="button" title="开关背景弹幕">弹幕</button>
       <button class="hud-pill hud-btn" id="jumpHandoff" type="button">导入 / 导出</button>
-      <button class="hud-pill hud-btn hud-icon-btn" id="prevBtn" type="button" aria-label="上一页">↑</button>
-      <button class="hud-pill hud-btn hud-icon-btn" id="nextBtn" type="button" aria-label="下一页">↓</button>
+      <div class="hud-pill hud-stepper" role="group" aria-label="页面切换">
+        <button class="step-btn" id="prevBtn" type="button" aria-label="上一页" title="上一页">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4.22 12.53a.75.75 0 0 0 1.06 0L10 7.81l4.72 4.72a.75.75 0 1 0 1.06-1.06l-5.25-5.25a.75.75 0 0 0-1.06 0l-5.25 5.25a.75.75 0 0 0 0 1.06Z" fill="currentColor"/>
+          </svg>
+        </button>
+        <span class="step-count" id="slideCounter">01/09</span>
+        <button class="step-btn" id="nextBtn" type="button" aria-label="下一页" title="下一页">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M15.78 7.47a.75.75 0 0 0-1.06 0L10 12.19 5.28 7.47a.75.75 0 0 0-1.06 1.06l5.25 5.25c.3.3.77.3 1.06 0l5.25-5.25a.75.75 0 0 0 0-1.06Z" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -1201,7 +1253,7 @@
 
   <main class="deck" id="deck">
     <!-- Slide 0: Cover -->
-    <section class="slide is-active" data-title="开篇封面" data-l1="#e6c6b0" data-l2="#c4d0c7" data-l3="#c3cfd9" data-d1="#7a4232" data-d2="#3a4f46" data-d3="#2f4352">
+    <section class="slide is-active" data-title="开篇封面" data-l1="#e5c3bc" data-l2="#c5d1cc" data-l3="#c5ceda" data-d1="#6b2621" data-d2="#354741" data-d3="#2e3b4e">
       <div class="inner" style="text-align:center;">
         <div class="hero-kicker reveal" style="--d:40ms;"><span class="hero-kicker-dot"></span>专属 AI 创作足迹年刊</div>
         <div class="hero-year reveal" style="--d:120ms;" id="coverYear">2026<span>.</span></div>
@@ -1273,7 +1325,7 @@
     </section>
 
     <!-- Slide 3: Top Models -->
-    <section class="slide" data-title="灵魂模型" data-l1="#e7c7b7" data-l2="#d5dce2" data-l3="#dfd6c5" data-d1="#6e3e32" data-d2="#334351" data-d3="#524634">
+    <section class="slide" data-title="灵魂模型" data-l1="#e6c0ba" data-l2="#d4dce3" data-l3="#dfd6c5" data-d1="#6a2926" data-d2="#314154" data-d3="#524634">
       <div class="inner">
         <div class="head-row">
           <div>
@@ -1344,7 +1396,7 @@
     </section>
 
     <!-- Slide 5: Peak Day & Monthly Trend -->
-    <section class="slide" data-title="高光时刻" data-l1="#ced9d2" data-l2="#e6ccb8" data-l3="#d4dae0" data-d1="#32483f" data-d2="#6c4530" data-d3="#2c3d4a">
+    <section class="slide" data-title="高光时刻" data-l1="#cdd9d3" data-l2="#e6c3bc" data-l3="#d2dae2" data-d1="#30483f" data-d2="#682b24" data-d3="#2c3d4f">
       <div class="inner">
         <div class="eyebrow reveal" style="--d:0ms;">05 · 高光时刻</div>
         <h2 class="title reveal" style="--d:80ms;">那些灵感集中爆发的日子</h2>
@@ -1395,7 +1447,7 @@
     </section>
 
     <!-- Slide 6: Persona & Share Poster -->
-    <section class="slide" data-title="年度称号" data-l1="#e5c5b3" data-l2="#cdd8cf" data-l3="#dfd5c4" data-d1="#6e3a2d" data-d2="#334a40" data-d3="#574632">
+    <section class="slide" data-title="年度称号" data-l1="#e6bfba" data-l2="#cdd9d1" data-l3="#dfd5c4" data-d1="#6b2520" data-d2="#334a40" data-d3="#574632">
       <div class="inner">
         <div style="text-align:center;">
           <div class="eyebrow reveal" style="--d:0ms;">07 · 年度称号</div>
@@ -1418,7 +1470,7 @@
     </section>
 
     <!-- Slide 7: Bidirectional Handoff -->
-    <section class="slide" data-title="多机续接" data-l1="#d2dce3" data-l2="#e6ccb8" data-l3="#d7dcd8" data-d1="#2f4452" data-d2="#654032" data-d3="#35443e">
+    <section class="slide" data-title="多机续接" data-l1="#d2dce5" data-l2="#e6c3bc" data-l3="#d4dcd7" data-d1="#2f4354" data-d2="#642a25" data-d3="#34463f">
       <div class="inner">
         <div class="eyebrow reveal" style="--d:0ms;">08 · 多机续接</div>
         <h2 class="title reveal" style="--d:80ms;">一键带走指令与 JSON，随时导入导出</h2>
@@ -1592,9 +1644,9 @@
 
   function getSeriesColors() {
     if (isLight()) {
-      return ["#c75b3c", "#2f5061", "#6f8273", "#b8863b", "#8c5e58", "#5a7684", "#8a998c", "#c09a6b", "#786c66", "#4c5c66"];
+      return ["#aa2116", "#425066", "#5f7a70", "#b8863b", "#9d2933", "#586e82", "#7c948b", "#c0985c", "#7c5658", "#4d596b"];
     }
-    return ["#df7a58", "#7aa3b8", "#93aa96", "#d4a85e", "#b88881", "#6e92a6", "#a2b5a4", "#cba87a", "#998f88", "#6d808c"];
+    return ["#d85a4a", "#7f97b4", "#8da99d", "#d6ac63", "#c95863", "#6d88a6", "#a1b8ad", "#cca972", "#b4888b", "#6f8096"];
   }
 
   document.getElementById("promptBox").textContent = SHORT_PROMPT;
@@ -1660,7 +1712,7 @@
     const s = SLIDES[idx];
     if (!s) return;
     const prefix = isLight() ? "l" : "d";
-    document.documentElement.style.setProperty("--slide-orb-1", s.dataset[prefix + "1"] || (isLight() ? "#e6c6b0" : "#7a4232"));
+    document.documentElement.style.setProperty("--slide-orb-1", s.dataset[prefix + "1"] || (isLight() ? "#e5c3bc" : "#6b2621"));
     document.documentElement.style.setProperty("--slide-orb-2", s.dataset[prefix + "2"] || (isLight() ? "#c4d0c7" : "#3a4f46"));
     document.documentElement.style.setProperty("--slide-orb-3", s.dataset[prefix + "3"] || (isLight() ? "#c3cfd9" : "#2f4352"));
   }
@@ -2161,7 +2213,7 @@
     const bars = pts.map(p => {
       const h = Math.max(4, padT + plotH - p.y);
       const isPeak = p.i === peakIdx;
-      const fill = isPeak ? (isLight() ? "rgba(199,91,60,0.28)" : "rgba(223,122,88,0.34)") : (isLight() ? "rgba(47,80,97,0.14)" : "rgba(122,163,184,0.18)");
+      const fill = isPeak ? (isLight() ? "rgba(170,33,22,0.26)" : "rgba(216,90,74,0.34)") : (isLight() ? "rgba(66,80,102,0.14)" : "rgba(127,151,180,0.18)");
       return `<rect class="chart-bar" x="${p.x - barW / 2}" y="${p.y}" width="${barW}" height="${h}" rx="8"
         fill="${fill}" style="transition-delay:${p.i * 70}ms" data-idx="${p.i}"></rect>`;
     }).join("");
@@ -2378,22 +2430,36 @@
     ).join("");
     nav.querySelectorAll(".nav-dot-btn").forEach(btn => btn.addEventListener("click", () => goToSlide(Number(btn.dataset.slide))));
   }
-  function goToSlide(idx) { SLIDES[Math.max(0, Math.min(SLIDES.length - 1, idx))].scrollIntoView({ behavior: "smooth" }); }
-  function onSlideActive(idx) {
-    activeSlideIdx = idx;
-    applySlideOrbs(idx);
-    const s = SLIDES[idx];
+  let navLockUntil = 0;
+  let scrollRaf = 0;
+  function updateStepper(idx) {
+    const prev = document.getElementById("prevBtn");
+    const next = document.getElementById("nextBtn");
+    const cnt = document.getElementById("slideCounter");
+    if (prev) prev.disabled = idx <= 0;
+    if (next) next.disabled = idx >= SLIDES.length - 1;
+    if (cnt) cnt.textContent = `${String(idx + 1).padStart(2, "0")}/${String(SLIDES.length).padStart(2, "0")}`;
+  }
+  function setActiveSlide(idx, forceAnim = false) {
+    const clamped = Math.max(0, Math.min(SLIDES.length - 1, idx));
+    const changed = clamped !== activeSlideIdx || forceAnim;
+    activeSlideIdx = clamped;
+    SLIDES.forEach((s, i) => s.classList.toggle("is-active", i === clamped));
+    applySlideOrbs(clamped);
+    const s = SLIDES[clamped];
     document.getElementById("hudChapter").textContent = s.dataset.title || "";
-    document.getElementById("progressFill").style.width = `${((idx + 1) / SLIDES.length) * 100}%`;
-    document.querySelectorAll(".nav-dot-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+    document.getElementById("progressFill").style.width = `${((clamped + 1) / SLIDES.length) * 100}%`;
+    document.querySelectorAll(".nav-dot-btn").forEach((b, i) => b.classList.toggle("active", i === clamped));
+    updateStepper(clamped);
 
+    if (!changed) return;
     clearCountTimers();
-    if (idx === 1 && lastAgg) {
+    if (clamped === 1 && lastAgg) {
       const el = document.getElementById("totalBigNum");
       animateNumber(el, Number(el.dataset.target || 0), Number(el.dataset.decimals || 2), 1050);
       setTimeout(triggerDonutDraw, 60);
     }
-    if (idx === 5) {
+    if (clamped === 5) {
       const lineEl = document.getElementById("trendLinePath");
       if (lineEl && lineEl.dataset.len) {
         lineEl.style.strokeDashoffset = lineEl.dataset.len;
@@ -2401,16 +2467,37 @@
       }
     }
   }
-  const io = new IntersectionObserver(entries => {
-    for (const en of entries) {
-      if (en.isIntersecting && en.intersectionRatio >= 0.45) {
-        const idx = SLIDES.indexOf(en.target);
-        SLIDES.forEach((s, i) => s.classList.toggle("is-active", i === idx));
-        onSlideActive(idx);
-      }
+  function goToSlide(idx) {
+    const clamped = Math.max(0, Math.min(SLIDES.length - 1, idx));
+    const target = SLIDES[clamped];
+    if (!target) return;
+    navLockUntil = performance.now() + 680;
+    setActiveSlide(clamped);
+    const top = Math.max(0, target.offsetTop);
+    DECK.scrollTo({ top, behavior: "smooth" });
+  }
+  function syncSlideFromScroll() {
+    if (performance.now() < navLockUntil) return;
+    const probe = DECK.scrollTop + Math.min(DECK.clientHeight * 0.36, 300);
+    let bestIdx = 0;
+    for (let i = 0; i < SLIDES.length; i++) {
+      if (SLIDES[i].offsetTop <= probe) bestIdx = i;
+      else break;
     }
-  }, { root: DECK, threshold: [0.45, 0.7] });
-  SLIDES.forEach(s => io.observe(s));
+    if (bestIdx !== activeSlideIdx) setActiveSlide(bestIdx);
+  }
+  DECK.addEventListener("scroll", () => {
+    if (scrollRaf) return;
+    scrollRaf = requestAnimationFrame(() => {
+      scrollRaf = 0;
+      syncSlideFromScroll();
+    });
+  }, { passive: true });
+  DECK.addEventListener("scrollend", () => {
+    navLockUntil = 0;
+    syncSlideFromScroll();
+  });
+  updateStepper(0);
 
   /* ---------- Copy / Export / Paste ---------- */
   async function copyText(text, successMsg) {
@@ -2494,96 +2581,235 @@
   dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
   dz.addEventListener("drop", e => { e.preventDefault(); dz.classList.remove("dragover"); handleFiles(e.dataTransfer.files); });
 
-  /* ---------- Editorial Poster PNG ---------- */
-  function drawPosterPNG(a) {
-    const light = isLight();
-    const canvas = document.createElement("canvas");
-    canvas.width = 1080; canvas.height = 1440;
-    const ctx = canvas.getContext("2d");
-    const persona = computePersona(a);
+  /* ---------- Editorial Museum-Grade Poster PNG (1200×1600) ---------- */
+  function fitText(ctx, text, maxW) {
+    const s = String(text || "");
+    if (ctx.measureText(s).width <= maxW) return s;
+    let out = s;
+    while (out.length > 1 && ctx.measureText(out + "…").width > maxW) out = out.slice(0, -1);
+    return out + "…";
+  }
 
-    ctx.fillStyle = light ? "#f5f0e7" : "#1c1d21";
-    ctx.fillRect(0, 0, 1080, 1440);
-
-    // Subtle paper wash
-    const w1 = ctx.createRadialGradient(180, 200, 20, 180, 200, 480);
-    w1.addColorStop(0, light ? "rgba(230, 198, 176, 0.5)" : "rgba(122, 66, 50, 0.3)");
-    w1.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = w1; ctx.fillRect(0, 0, 1080, 1440);
-
-    const w2 = ctx.createRadialGradient(900, 1200, 20, 900, 1200, 520);
-    w2.addColorStop(0, light ? "rgba(196, 208, 199, 0.48)" : "rgba(58, 79, 70, 0.3)");
-    w2.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = w2; ctx.fillRect(0, 0, 1080, 1440);
-
-    // Editorial double hairline frame
-    ctx.strokeStyle = light ? "rgba(31,33,36,0.16)" : "rgba(243,237,228,0.18)";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(56, 56, 968, 1328);
-    ctx.strokeStyle = light ? "rgba(31,33,36,0.07)" : "rgba(243,237,228,0.08)";
-    ctx.lineWidth = 1;
-    ctx.strokeRect(72, 72, 936, 1296);
-
-    const ink = light ? "#1f2124" : "#f3ede4";
-    const muted = light ? "#5e626a" : "#a8a299";
-    const accent = light ? "#c75b3c" : "#df7a58";
-    const font = '-apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
-
-    ctx.fillStyle = muted; ctx.font = `600 24px ${font}`;
-    ctx.fillText(`${a.year} 年度 AI 报告`, 122, 160);
-
-    // Vermilion seal stamp
-    ctx.fillStyle = accent;
-    ctx.beginPath(); ctx.roundRect(838, 120, 120, 48, 8); ctx.fill();
-    ctx.fillStyle = light ? "#fffaf4" : "#1b1715";
-    ctx.font = `700 22px ${font}`;
+  function drawSealStamp(ctx, x, y, size, color, innerTextColor) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.roundRect(x, y, size, size, 12); ctx.fill();
+    ctx.strokeStyle = innerTextColor;
+    ctx.lineWidth = 2.4;
+    ctx.globalAlpha = 0.85;
+    ctx.beginPath(); ctx.roundRect(x + 6, y + 6, size - 12, size - 12, 7); ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = innerTextColor;
+    ctx.font = `700 ${Math.round(size * 0.34)}px "Songti SC", "STSong", "Hiragino Sans GB", serif`;
     ctx.textAlign = "center";
-    ctx.fillText("年度印记", 898, 152);
-    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    // 2×2 classic carved seal layout
+    ctx.fillText("年", x + size * 0.68, y + size * 0.33);
+    ctx.fillText("度", x + size * 0.68, y + size * 0.68);
+    ctx.fillText("印", x + size * 0.32, y + size * 0.33);
+    ctx.fillText("记", x + size * 0.32, y + size * 0.68);
+    ctx.restore();
+  }
 
-    const totalParts = fmtCNParts(a.total, true);
-    ctx.fillStyle = ink; ctx.font = `900 124px ${font}`;
-    ctx.fillText(totalParts.num, 118, 326);
-    const numW = ctx.measureText(totalParts.num).width;
-    ctx.fillStyle = accent; ctx.font = `800 52px ${font}`;
-    ctx.fillText(totalParts.unit, 132 + numW, 320);
+  async function drawPosterPNG(a) {
+    const btn = document.getElementById("posterBtn");
+    const oldLabel = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "正在绘制海报…"; }
+    try {
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch {}
+      }
+      const light = isLight();
+      const W = 1200, H = 1600;
+      const canvas = document.createElement("canvas");
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext("2d");
+      const persona = computePersona(a);
 
-    ctx.fillStyle = muted; ctx.font = `600 28px ${font}`;
-    ctx.fillText("全年累计 Token 消耗总量", 122, 386);
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      if (light) {
+        bgGrad.addColorStop(0, "#faf6f0");
+        bgGrad.addColorStop(0.55, "#f4ede3");
+        bgGrad.addColorStop(1, "#eee7dc");
+      } else {
+        bgGrad.addColorStop(0, "#191a1e");
+        bgGrad.addColorStop(0.55, "#212026");
+        bgGrad.addColorStop(1, "#1b1f25");
+      }
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
 
-    ctx.strokeStyle = accent; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(122, 434); ctx.lineTo(192, 434); ctx.stroke();
+      // Subtle organic paper grain (deterministic)
+      ctx.save();
+      for (let i = 0; i < 4200; i++) {
+        const gx = ((i * 7919) % 1201);
+        const gy = ((i * 104729) % 1601);
+        const alpha = light ? (0.012 + (i % 5) * 0.004) : (0.014 + (i % 5) * 0.004);
+        ctx.fillStyle = light ? `rgba(82,62,48,${alpha})` : `rgba(255,246,235,${alpha})`;
+        ctx.fillRect(gx, gy, (i % 3 === 0 ? 2 : 1), 1);
+      }
+      ctx.restore();
 
-    ctx.fillStyle = accent; ctx.font = `700 22px ${font}`;
-    ctx.fillText("专属称号", 122, 496);
-    ctx.fillStyle = ink; ctx.font = `900 58px ${font}`;
-    ctx.fillText(persona.title, 122, 568);
+      // Soft ink-wash glows
+      const w1 = ctx.createRadialGradient(200, 180, 30, 200, 180, 560);
+      w1.addColorStop(0, light ? "rgba(170, 33, 22, 0.11)" : "rgba(216, 90, 74, 0.24)");
+      w1.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = w1; ctx.fillRect(0, 0, W, H);
 
-    ctx.strokeStyle = light ? "rgba(31,33,36,0.1)" : "rgba(243,237,228,0.12)";
-    ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(122, 622); ctx.lineTo(958, 622); ctx.stroke();
+      const w2 = ctx.createRadialGradient(1020, 1360, 40, 1020, 1360, 620);
+      w2.addColorStop(0, light ? "rgba(66, 80, 102, 0.11)" : "rgba(127, 151, 180, 0.18)");
+      w2.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = w2; ctx.fillRect(0, 0, W, H);
 
-    const stats = [
-      ["主力协作工具", a.harnessList[0] ? `${a.harnessList[0][0]} · ${fmtCN(a.harnessList[0][1])}` : "暂无"],
-      ["最常调用模型", Object.entries(a.byModel).sort((x, y) => y[1].total - x[1].total)[0]?.[0] || "暂无"],
-      ["单日最高峰值", `${fmtDateCN(a.peakDate)} · ${fmtCN(a.peakVal)}`],
-      ["估算算力费用", `${fmtMoney(a.estCostUSD)}（缓存省 ${fmtMoney(a.estSavedUSD)}）`],
-      ["活跃天数 / 连续", `${a.sortedDays.length} 天 / 最长连续 ${a.streak.best} 天`],
-      ["合并设备数量", `${a.devices.length} 台设备`]
-    ];
-    let y = 708;
-    for (const [k, v] of stats) {
-      ctx.fillStyle = muted; ctx.font = `600 24px ${font}`; ctx.fillText(k, 122, y);
-      ctx.fillStyle = ink; ctx.font = `800 32px ${font}`; ctx.fillText(v, 122, y + 46);
-      y += 98;
+      const ink = light ? "#1f2124" : "#f4eee6";
+      const muted = light ? "#5a5e66" : "#aba49b";
+      const dim = light ? "#858991" : "#7e7972";
+      const accent = light ? "#aa2116" : "#d85a4a";
+      const indigo = light ? "#425066" : "#7f97b4";
+      const sage = light ? "#5f7a70" : "#8da99d";
+      const hairline = light ? "rgba(31,33,36,0.14)" : "rgba(244,238,230,0.16)";
+      const hairlineSub = light ? "rgba(31,33,36,0.065)" : "rgba(244,238,230,0.08)";
+      const cardFill = light ? "rgba(255,253,250,0.68)" : "rgba(255,249,242,0.065)";
+      const sans = '"Hiragino Sans GB", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif';
+      const serif = '"Songti SC", "STSong", "Hiragino Sans GB", serif';
+
+      // Editorial double hairline frame + corner registration ticks
+      ctx.strokeStyle = hairline; ctx.lineWidth = 2;
+      ctx.strokeRect(58, 58, W - 116, H - 116);
+      ctx.strokeStyle = hairlineSub; ctx.lineWidth = 1;
+      ctx.strokeRect(74, 74, W - 148, H - 148);
+      ctx.strokeStyle = accent; ctx.lineWidth = 2.5;
+      const t = 18;
+      [[58, 58, 1, 1], [W - 58, 58, -1, 1], [58, H - 58, 1, -1], [W - 58, H - 58, -1, -1]].forEach(([cx, cy, dx, dy]) => {
+        ctx.beginPath(); ctx.moveTo(cx, cy + dy * t); ctx.lineTo(cx, cy); ctx.lineTo(cx + dx * t, cy); ctx.stroke();
+      });
+
+      // Header
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = accent; ctx.font = `700 22px ${sans}`;
+      ctx.fillText(`第 ${a.year} 辑 · 年度 AI 报告`, 122, 162);
+      ctx.fillStyle = dim; ctx.font = `500 20px ${sans}`;
+      const spanStr = a.sortedDays.length
+        ? `${fmtDateCN(a.sortedDays[0])} — ${fmtDateCN(a.sortedDays[a.sortedDays.length - 1])}`
+        : "本地统计快照";
+      ctx.fillText(spanStr, 122, 198);
+      drawSealStamp(ctx, W - 122 - 96, 124, 96, accent, "#fff9f4");
+
+      // Hero Metric (auto-scaled to avoid overflow)
+      const totalParts = fmtCNParts(a.total, true);
+      let heroSize = 148;
+      ctx.font = `900 ${heroSize}px ${sans}`;
+      while (ctx.measureText(totalParts.num).width > 740 && heroSize > 90) {
+        heroSize -= 6;
+        ctx.font = `900 ${heroSize}px ${sans}`;
+      }
+      ctx.fillStyle = ink;
+      ctx.fillText(totalParts.num, 118, 368);
+      const numW = ctx.measureText(totalParts.num).width;
+      ctx.fillStyle = accent; ctx.font = `800 54px ${serif}`;
+      ctx.fillText(totalParts.unit || "个", 136 + numW, 360);
+
+      ctx.fillStyle = muted; ctx.font = `600 25px ${sans}`;
+      ctx.fillText(`全年累计消耗 Token（精确 ${a.total.toLocaleString("zh-CN")}）`, 122, 422);
+
+      // Accent bar
+      ctx.fillStyle = accent; ctx.fillRect(122, 458, 72, 4);
+
+      // Persona Frosted Card
+      ctx.fillStyle = cardFill;
+      ctx.beginPath(); ctx.roundRect(118, 494, W - 236, 178, 22); ctx.fill();
+      ctx.strokeStyle = hairline; ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.fillStyle = accent; ctx.font = `700 20px ${sans}`;
+      ctx.fillText("专属年度称号", 160, 548);
+      ctx.fillStyle = ink; ctx.font = `800 52px ${serif}`;
+      ctx.fillText(fitText(ctx, persona.title, 860), 160, 618);
+
+      // Mini Harness Distribution Bars (Left) + Monthly Sparkline (Right)
+      const midY = 720;
+      ctx.fillStyle = muted; ctx.font = `700 21px ${sans}`;
+      ctx.fillText("主力工具占比", 122, midY);
+      const topH = a.harnessList.slice(0, 3);
+      const hMax = topH.length ? topH[0][1] : 1;
+      const hColors = [accent, indigo, sage];
+      topH.forEach(([name, val], i) => {
+        const ry = midY + 34 + i * 54;
+        const pct = a.total ? (val / a.total * 100).toFixed(1) : "0";
+        ctx.fillStyle = ink; ctx.font = `600 21px ${sans}`;
+        ctx.fillText(fitText(ctx, name, 210), 122, ry);
+        ctx.fillStyle = muted; ctx.textAlign = "right"; ctx.font = `600 20px ${sans}`;
+        ctx.fillText(`${fmtCN(val)} · ${pct}%`, 562, ry);
+        ctx.textAlign = "left";
+        ctx.fillStyle = light ? "rgba(31,33,36,0.08)" : "rgba(244,238,230,0.1)";
+        ctx.beginPath(); ctx.roundRect(122, ry + 12, 440, 11, 6); ctx.fill();
+        ctx.fillStyle = hColors[i % hColors.length];
+        ctx.beginPath(); ctx.roundRect(122, ry + 12, Math.max(12, 440 * (val / hMax)), 11, 6); ctx.fill();
+      });
+
+      // Monthly sparkline card (right side)
+      ctx.fillStyle = muted; ctx.font = `700 21px ${sans}`;
+      ctx.fillText("月度节奏走势", 626, midY);
+      const chartX = 626, chartY = midY + 28, chartW = 452, chartH = 148;
+      ctx.fillStyle = cardFill;
+      ctx.beginPath(); ctx.roundRect(chartX, chartY, chartW, chartH, 16); ctx.fill();
+      ctx.strokeStyle = hairlineSub; ctx.lineWidth = 1; ctx.stroke();
+      const months = a.monthList.slice(-8);
+      if (months.length) {
+        const mMax = Math.max(...months.map(m => m[1]), 1);
+        const slot = (chartW - 44) / months.length;
+        const bw = Math.min(28, slot * 0.54);
+        const peakM = months.reduce((bi, cur, idx) => cur[1] > months[bi][1] ? idx : bi, 0);
+        months.forEach(([ym, v], idx) => {
+          const bh = Math.max(8, (v / mMax) * (chartH - 58));
+          const bx = chartX + 22 + idx * slot + (slot - bw) / 2;
+          const by = chartY + chartH - 32 - bh;
+          ctx.fillStyle = idx === peakM ? accent : (light ? "rgba(66,80,102,0.28)" : "rgba(127,151,180,0.4)");
+          ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 5); ctx.fill();
+          ctx.fillStyle = dim; ctx.font = `600 16px ${sans}`; ctx.textAlign = "center";
+          ctx.fillText(fmtMonthCN(ym), bx + bw / 2, chartY + chartH - 10);
+        });
+        ctx.textAlign = "left";
+      }
+
+      // 2×2 KPI Grid
+      const topModel = Object.entries(a.byModel).filter(([k]) => k.trim() !== "").sort((x, y) => y[1].total - x[1].total)[0]?.[0] || "暂无";
+      const gridItems = [
+        ["单日最高峰值", fmtCN(a.peakVal), fmtDateCN(a.peakDate)],
+        ["估算 API 费用", fmtMoney(a.estCostUSD), `缓存省下 ${fmtMoney(a.estSavedUSD)}`],
+        ["活跃天数 / 连续", `${a.sortedDays.length} 天`, `最长连续 ${a.streak.best} 天`],
+        ["最常调用模型", fitText(ctx, topModel, 410), `${a.devices.length} 台设备 · ${Object.keys(a.byModel).length} 款模型`]
+      ];
+      const gx0 = 118, gy0 = 964, gw = 466, gh = 166, gap = 32;
+      gridItems.forEach(([label, val, sub], idx) => {
+        const col = idx % 2, row = Math.floor(idx / 2);
+        const x = gx0 + col * (gw + gap), y = gy0 + row * (gh + 26);
+        ctx.fillStyle = cardFill;
+        ctx.beginPath(); ctx.roundRect(x, y, gw, gh, 20); ctx.fill();
+        ctx.strokeStyle = hairline; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.fillStyle = muted; ctx.font = `600 22px ${sans}`; ctx.fillText(label, x + 32, y + 48);
+        ctx.fillStyle = ink; ctx.font = `800 38px ${sans}`; ctx.fillText(fitText(ctx, val, gw - 64), x + 32, y + 104);
+        ctx.fillStyle = dim; ctx.font = `500 20px ${sans}`; ctx.fillText(fitText(ctx, sub, gw - 64), x + 32, y + 140);
+      });
+
+      // Footer
+      ctx.strokeStyle = hairlineSub; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(122, 1396); ctx.lineTo(W - 122, 1396); ctx.stroke();
+      ctx.fillStyle = ink; ctx.font = `700 23px ${sans}`;
+      ctx.fillText("ai-annual-report-skill", 122, 1446);
+      ctx.fillStyle = dim; ctx.font = `500 20px ${sans}`;
+      ctx.fillText("github.com/luyii-code-1/ai-annual-report-skill", 122, 1480);
+      ctx.textAlign = "right";
+      ctx.fillText("本地隐私聚合生成 · 多机幂等续接", W - 122, 1464);
+      ctx.textAlign = "left";
+
+      await new Promise(resolve => {
+        canvas.toBlob(blob => {
+          if (blob) { downloadBlob(blob, `${a.year}_年度AI报告海报_${light ? "宣纸" : "墨夜"}.png`); showToast("已保存高清分享海报（1200×1600）"); }
+          resolve();
+        }, "image/png");
+      });
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = oldLabel; }
     }
-
-    ctx.fillStyle = muted; ctx.font = `500 21px ${font}`;
-    ctx.fillText("本地隐私聚合生成 · 支持多机 JSON 幂等续接", 122, 1326);
-
-    canvas.toBlob(blob => {
-      if (blob) { downloadBlob(blob, `${a.year}_年度AI报告海报.png`); showToast("高清分享海报已保存"); }
-    }, "image/png");
   }
   document.getElementById("posterBtn").addEventListener("click", () => lastAgg && drawPosterPNG(lastAgg));
 
@@ -2686,8 +2912,8 @@
         ctx.beginPath();
         ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
         ctx.fillStyle = light
-          ? (p.warm ? `rgba(199, 91, 60, ${p.a * 0.55})` : `rgba(47, 80, 97, ${p.a * 0.48})`)
-          : `rgba(243, 237, 228, ${p.a * 0.55})`;
+          ? (p.warm ? `rgba(170, 33, 22, ${p.a * 0.45})` : `rgba(66, 80, 102, ${p.a * 0.46})`)
+          : `rgba(244, 238, 230, ${p.a * 0.52})`;
         ctx.fill();
       }
       requestAnimationFrame(frame);
