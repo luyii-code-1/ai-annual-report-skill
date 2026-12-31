@@ -1619,7 +1619,7 @@
   const REPO_URL = "https://github.com/luyii-code-1/ai-annual-report-skill";
   const OPENROUTER_PRICING_API = "https://openrouter.ai/api/v1/models";
   const PRICE_STORE_KEY = "ai_annual_report_pricing_v1";
-  const SHORT_PROMPT = `请从公开仓库 ${REPO_URL} 读取 ai-annual-report Skill（SKILL.md 与 scripts/），基于随附的 ai_annual_report.json 做多机续接：扫描本机所有 Harness（使用新的 device_id），幂等合并后重新生成中文单位的液态玻璃年度报告网页 annual_ai_report.html。`;
+  const SHORT_PROMPT = `请读取公开 Skill 仓库 ${REPO_URL} 中的 SKILL.md 与模板文件：1. 先载入下方（或我随附的）ai_annual_report.json 并保留所有已有设备记录；2. 用新的 device_id 自动扫描我当前电脑的全部 AI Harness（仅统计数值，不采集对话正文与密钥）；3. 生成前联网核对最新官方模型 API 单价；4. 幂等合并后输出最新 ai_annual_report.json 与 annual_ai_report.html。`;
 
   // Verified 2026 official API pricing snapshot (USD per 1M tokens: input, output, cache_read, cache_write)
   const BUILTIN_PRICING = {
