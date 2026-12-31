@@ -953,17 +953,18 @@
   .slide.is-active .chart-bar { transform: scaleY(1); }
   .chart-dot { transition: r 0.2s var(--ease-spring); cursor: pointer; }
 
-  /* Slide 6: Heatmap */
-  .heatmap-scroll { overflow-x: auto; padding-bottom: 6px; }
-  .cal-wrap { display: inline-flex; flex-direction: column; gap: 8px; min-width: 100%; }
-  .cal-months { display: grid; padding-left: 28px; font-size: 12px; color: var(--muted); gap: 5px; }
-  .cal-body { display: flex; gap: 8px; align-items: flex-start; }
-  .cal-weekdays { display: grid; grid-template-rows: repeat(7, 20px); gap: 5px; font-size: 12px; color: var(--dim); text-align: right; width: 20px; line-height: 20px; flex-shrink: 0; }
-  .cal-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 20px); grid-auto-columns: 20px; gap: 5px; }
+  /* Slide 7: Heatmap (responsive, zero horizontal scroll) */
+  .heatmap-scroll { overflow: hidden; padding-bottom: 4px; width: 100%; }
+  .cal-wrap { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+  .cal-months { display: grid; padding-left: 26px; font-size: 11px; color: var(--muted); gap: 3px; }
+  .cal-months span { white-space: nowrap; overflow: visible; }
+  .cal-body { display: flex; gap: 6px; align-items: stretch; width: 100%; }
+  .cal-weekdays { display: grid; grid-template-rows: repeat(7, 1fr); gap: 3px; font-size: 11px; color: var(--dim); text-align: right; width: 20px; flex-shrink: 0; align-items: center; }
+  .cal-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 3px; flex: 1; min-width: 0; width: 100%; }
   .cal-cell {
-    width: 20px;
-    height: 20px;
-    border-radius: 5px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 3px;
     border: 1px solid rgba(255, 255, 255, 0.22);
     transition: transform 0.2s var(--ease-spring), border-color 0.2s;
     cursor: pointer;
@@ -971,11 +972,46 @@
   }
   .slide.is-active .cal-cell { animation: cellPop 0.4s var(--ease-out) var(--cd, 0ms) forwards; }
   @keyframes cellPop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
-  .cal-cell:hover { transform: scale(1.26); border-color: var(--text); z-index: 3; position: relative; }
+  .cal-cell:hover { transform: scale(1.32); border-color: var(--text); z-index: 3; position: relative; }
   .cal-cell.empty-pad { background: transparent !important; border-color: transparent !important; pointer-events: none; }
-  .heat-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; font-size: 12px; color: var(--muted); }
+  .heat-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; font-size: 12px; color: var(--muted); }
   .heat-legend { display: inline-flex; align-items: center; gap: 6px; }
   .leg-box { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(31, 33, 36, 0.08); }
+
+  /* Provider Champion & Breakdown */
+  .provider-layout { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.38fr); gap: 18px; margin-top: 18px; }
+  @media (max-width: 820px) { .provider-layout { grid-template-columns: 1fr; } }
+  .provider-champ { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+  .provider-champ-name { font-family: var(--font-serif); font-size: clamp(32px, 4.4vw, 52px); font-weight: 800; color: var(--text); line-height: 1.1; letter-spacing: -0.02em; }
+  .provider-champ-share { font-size: 36px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .provider-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .provider-tag { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--pill-bg); border: 1px solid var(--glass-hairline); color: var(--muted); }
+
+  /* Model Evolution Trajectory */
+  .traj-list { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-top: 16px; }
+  .traj-card {
+    position: relative;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--pill-bg);
+    border: 1px solid var(--glass-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: transform 0.25s var(--ease-spring), border-color 0.2s;
+  }
+  .traj-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .traj-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 16px; right: 16px; height: 2.5px;
+    border-radius: 999px;
+    background: var(--traj-col, var(--accent));
+    opacity: 0.85;
+  }
+  .traj-date { font-size: 11.5px; font-weight: 700; color: var(--traj-col, var(--accent)); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+  .traj-model { font-size: 14.5px; font-weight: 700; color: var(--text); word-break: break-word; }
+  .traj-meta { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
 
   /* Slide 7: Editorial 3D Tilt Persona Card */
   .persona-stage { perspective: 1100px; max-width: 700px; margin: 22px auto 0; }
@@ -1364,12 +1400,27 @@
       </div>
     </section>
 
-    <!-- Slide 4: Model Billing & Cost Estimator -->
+    <!-- Slide 4: Top Model Provider -->
+    <section class="slide" data-title="年度厂商" data-l1="#e5c3bc" data-l2="#c9d5dc" data-l3="#dfd6c5" data-d1="#6b2722" data-d2="#2d3f4f" data-d3="#544734">
+      <div class="inner">
+        <div class="eyebrow reveal" style="--d:0ms;">04 · 年度厂商</div>
+        <h2 class="title reveal" style="--d:80ms;">本年度用得最多的模型提供厂商</h2>
+        <p class="lead reveal" style="--d:140ms;" id="providerSub">自动按模型家族归类厂商，统计全年 Token 占比与主力模型。</p>
+        <div class="provider-layout reveal" style="--d:210ms;">
+          <div class="glass-panel provider-champ" id="providerChamp"></div>
+          <div class="glass-panel">
+            <div class="bars" id="providerBars"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Model Billing & Cost Estimator -->
     <section class="slide" data-title="费用账单" data-l1="#e5d3bd" data-l2="#d1dce0" data-l3="#d7ddd6" data-d1="#5e432b" data-d2="#2c414d" data-d3="#34463e">
       <div class="inner">
         <div class="head-row">
           <div>
-            <div class="eyebrow reveal" style="--d:0ms;">04 · 费用账单</div>
+            <div class="eyebrow reveal" style="--d:0ms;">05 · 费用账单</div>
             <h2 class="title reveal" style="--d:80ms;">按官方 API 单价，这份算力值多少钱</h2>
             <p class="lead reveal" style="--d:140ms;" id="billingSub">已内置 2026 官方单价，也可一键从公开 API 同步或手动改价。</p>
           </div>
@@ -1413,10 +1464,10 @@
       </div>
     </section>
 
-    <!-- Slide 5: Peak Day & Monthly Trend -->
+    <!-- Slide 6: Peak Day & Monthly Trend -->
     <section class="slide" data-title="高光时刻" data-l1="#cdd9d3" data-l2="#e6c3bc" data-l3="#d2dae2" data-d1="#30483f" data-d2="#682b24" data-d3="#2c3d4f">
       <div class="inner">
-        <div class="eyebrow reveal" style="--d:0ms;">05 · 高光时刻</div>
+        <div class="eyebrow reveal" style="--d:0ms;">06 · 高光时刻</div>
         <h2 class="title reveal" style="--d:80ms;">那些灵感集中爆发的日子</h2>
         <p class="lead reveal" style="--d:140ms;" id="peakSub"></p>
         <div class="peak-grid reveal" style="--d:200ms;" id="peakGrid"></div>
@@ -1430,12 +1481,12 @@
       </div>
     </section>
 
-    <!-- Slide 5: Calendar Heatmap -->
+    <!-- Slide 7: Calendar Heatmap -->
     <section class="slide" data-title="热力足迹" data-l1="#e8d4bc" data-l2="#d9c6bc" data-l3="#d5ddd8" data-d1="#5e462b" data-d2="#683a2c" data-d3="#32423c">
       <div class="inner">
         <div class="head-row">
           <div>
-            <div class="eyebrow reveal" style="--d:0ms;">06 · 热力足迹</div>
+            <div class="eyebrow reveal" style="--d:0ms;">07 · 热力足迹</div>
             <h2 class="title reveal" style="--d:80ms;">你的日历活跃热力图</h2>
             <p class="lead reveal" style="--d:140ms;" id="heatSub"></p>
           </div>
@@ -1464,11 +1515,23 @@
       </div>
     </section>
 
-    <!-- Slide 6: Persona & Share Poster -->
+    <!-- Slide 8: Model Evolution Trajectory -->
+    <section class="slide" data-title="演进轨迹" data-l1="#d2dae2" data-l2="#e6c3bc" data-l3="#cdd9d3" data-d1="#2c3d4f" data-d2="#682b24" data-d3="#30483f">
+      <div class="inner">
+        <div class="eyebrow reveal" style="--d:0ms;">08 · 演进轨迹</div>
+        <h2 class="title reveal" style="--d:80ms;">一年里，你的主力模型如何一路演进</h2>
+        <p class="lead reveal" style="--d:140ms;" id="trajSub">按时间轴记录每个阶段登场与接棒的代表模型。</p>
+        <div class="glass-panel reveal" style="--d:210ms; margin-top:16px;">
+          <div class="traj-list" id="trajList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9: Persona & Share Poster -->
     <section class="slide" data-title="年度称号" data-l1="#e6bfba" data-l2="#cdd9d1" data-l3="#dfd5c4" data-d1="#6b2520" data-d2="#334a40" data-d3="#574632">
       <div class="inner">
         <div style="text-align:center;">
-          <div class="eyebrow reveal" style="--d:0ms;">07 · 年度称号</div>
+          <div class="eyebrow reveal" style="--d:0ms;">09 · 年度称号</div>
         </div>
         <div class="persona-stage reveal" style="--d:120ms;">
           <div class="persona-card" id="personaCard">
@@ -1487,10 +1550,10 @@
       </div>
     </section>
 
-    <!-- Slide 7: Bidirectional Handoff -->
+    <!-- Slide 10: Bidirectional Handoff -->
     <section class="slide" data-title="多机续接" data-l1="#d2dce5" data-l2="#e6c3bc" data-l3="#d4dcd7" data-d1="#2f4354" data-d2="#642a25" data-d3="#34463f">
       <div class="inner">
-        <div class="eyebrow reveal" style="--d:0ms;">08 · 多机续接</div>
+        <div class="eyebrow reveal" style="--d:0ms;">10 · 多机续接</div>
         <h2 class="title reveal" style="--d:80ms;">一键带走指令与 JSON，随时导入导出</h2>
         <p class="lead reveal" style="--d:130ms;">所有记录按「设备标识 + 日期 + 工具 + 模型」幂等分桶，多台电脑任意顺序合并都不会重复计算。</p>
 
@@ -2274,6 +2337,117 @@
     });
   }
 
+  function inferProvider(modelName) {
+    const m = String(modelName || "").toLowerCase();
+    if (/^(gpt|o1|o3|o4|codex|chatgpt)/.test(m) || m.includes("openai")) return "OpenAI";
+    if (m.includes("claude") || m.includes("anthropic")) return "Anthropic";
+    if (m.includes("gemini") || m.includes("gemma") || m.includes("google")) return "Google Gemini";
+    if (m.includes("deepseek")) return "DeepSeek";
+    if (m.includes("kimi") || m.includes("moonshot")) return "Moonshot · Kimi";
+    if (m.includes("glm") || m.includes("zhipu")) return "智谱 · GLM";
+    if (m.includes("minimax") || m.includes("abab")) return "MiniMax";
+    if (m.includes("qwen") || m.includes("qwq")) return "通义 · Qwen";
+    if (m.includes("mimo")) return "小米 · MiMo";
+    if (m.includes("grok")) return "xAI · Grok";
+    if (m.includes("llama")) return "Meta · Llama";
+    return "其他厂商";
+  }
+
+  function renderProviders(a) {
+    const byProv = {};
+    for (const [m, info] of Object.entries(a.byModel)) {
+      const p = inferProvider(m);
+      if (!byProv[p]) byProv[p] = { total: 0, cost: 0, models: [] };
+      byProv[p].total += info.total;
+      byProv[p].cost += info.cost;
+      byProv[p].models.push([m, info.total]);
+    }
+    const list = Object.entries(byProv).sort((x, y) => y[1].total - x[1].total);
+    const champEl = document.getElementById("providerChamp");
+    const barsEl = document.getElementById("providerBars");
+    if (!list.length) {
+      champEl.innerHTML = `<div style="color:var(--muted);">暂无厂商数据</div>`;
+      barsEl.innerHTML = "";
+      return;
+    }
+    const [topName, topInfo] = list[0];
+    const topShare = a.total ? (topInfo.total / a.total * 100).toFixed(1) : "0.0";
+    const topModels = topInfo.models.sort((x, y) => y[1] - x[1]).slice(0, 4);
+    document.getElementById("providerSub").textContent =
+      `共调用 ${list.length} 家模型厂商，「${topName}」以 ${topShare}% 占比登顶年度最常用提供厂商。`;
+    champEl.innerHTML = `
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px;">年度最常用提供厂商</div>
+        <div class="provider-champ-name">${escapeHtml(topName)}</div>
+        <div style="margin-top:10px;display:flex;align-items:baseline;gap:12px;">
+          <span class="provider-champ-share">${topShare}%</span>
+          <span style="font-size:14px;color:var(--muted);">${fmtCN(topInfo.total, " Token")} · 估算 ${fmtMoney(topInfo.cost)}</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px;color:var(--dim);margin-bottom:6px;">该厂商下你最常用的代表模型（共 ${topInfo.models.length} 款）</div>
+        <div class="provider-tags">
+          ${topModels.map(([m, t]) => `<span class="provider-tag">${escapeHtml(m)} · ${fmtCN(t)}</span>`).join("")}
+        </div>
+      </div>
+    `;
+    const maxVal = topInfo.total || 1;
+    const colors = getSeriesColors();
+    barsEl.innerHTML = list.slice(0, 8).map(([p, info], idx) => {
+      const pct = Math.max(2, (info.total / maxVal) * 100);
+      const share = a.total ? (info.total / a.total * 100).toFixed(1) : "0.0";
+      const col = colors[idx % colors.length];
+      const leadModel = info.models.sort((x, y) => y[1] - x[1])[0]?.[0] || "";
+      return `
+        <div class="bar-row">
+          <div class="bar-top">
+            <span class="bar-name"><span class="rank-idx ${idx < 3 ? "top" : ""}" style="${idx < 3 ? `--rk:${col}` : ""}">${String(idx + 1).padStart(2, "0")}</span>${escapeHtml(p)} <span style="font-size:12px;color:var(--dim);font-weight:500;">· ${escapeHtml(leadModel)}</span></span>
+            <span class="bar-val">${fmtCN(info.total)}（${share}%）</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="--w:${pct.toFixed(1)}%;--c:${col};--bd:${idx * 55}ms;"></div></div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderTrajectory(a) {
+    const firstSeen = {};
+    for (const b of a.buckets) {
+      if (!b.date || !b.model) continue;
+      const t = bucketTotal(b);
+      if (!firstSeen[b.model]) firstSeen[b.model] = { first: b.date, last: b.date, total: 0, provider: inferProvider(b.model) };
+      if (b.date < firstSeen[b.model].first) firstSeen[b.model].first = b.date;
+      if (b.date > firstSeen[b.model].last) firstSeen[b.model].last = b.date;
+      firstSeen[b.model].total += t;
+    }
+    const significant = Object.entries(firstSeen)
+      .sort((x, y) => y[1].total - x[1].total)
+      .slice(0, 10)
+      .sort((x, y) => x[1].first.localeCompare(y[1].first));
+    const listEl = document.getElementById("trajList");
+    if (!significant.length) {
+      listEl.innerHTML = `<div style="color:var(--muted);">暂无演进轨迹数据</div>`;
+      return;
+    }
+    const colors = getSeriesColors();
+    const firstM = significant[0], lastM = significant[significant.length - 1];
+    document.getElementById("trajSub").textContent =
+      `从 ${fmtDateCN(firstM[1].first)} 的 ${firstM[0]} 一路演进到 ${fmtDateCN(lastM[1].first)} 登场的 ${lastM[0]}。`;
+    listEl.innerHTML = significant.map(([m, info], idx) => {
+      const col = colors[idx % colors.length];
+      return `
+        <div class="traj-card" style="--traj-col:${col};">
+          <div class="traj-date">${fmtDateCN(info.first)}</div>
+          <div class="traj-model">${escapeHtml(m)}</div>
+          <div class="traj-meta">
+            <span>${escapeHtml(info.provider)}</span>
+            <strong>${fmtCN(info.total)}</strong>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
   function renderHeatmap(a) {
     if (!a.sortedDays.length) {
       document.getElementById("calWrap").innerHTML = `<div style="color:var(--muted);">暂无活跃日期</div>`;
@@ -2299,10 +2473,12 @@
       cells.push({ iso, inRange: dt >= startDate && dt <= endDate, info: a.byDay[iso] || null, col: Math.floor((t - gridStart.getTime()) / (7 * 86400000)) });
     }
     const totalCols = Math.ceil(cells.length / 7);
-    const maxDay = a.peakVal || 1;
-    const cellSize = activeHeatMode === "year" ? 13 : 20;
-    const gap = activeHeatMode === "year" ? 4 : 5;
-    document.getElementById("heatSub").textContent = `区间内共 ${a.sortedDays.length} 个活跃日，色阶越深代表当日消耗越高。`;
+
+    /* Empirical quartiles across active non-zero days so single-day spikes never flatten colors */
+    const activeVals = cells.filter(c => c.inRange && c.info && c.info.total > 0).map(c => c.info.total).sort((x, y) => x - y);
+    const qAt = p => activeVals.length ? activeVals[Math.min(activeVals.length - 1, Math.floor(activeVals.length * p))] : 1;
+    const q25 = qAt(0.25), q50 = qAt(0.55), q85 = qAt(0.85);
+    document.getElementById("heatSub").textContent = `区间内共 ${a.sortedDays.length} 个活跃日，按分位色阶自适应平铺，无需横向滑动。`;
 
     const monthHeader = Array.from({ length: totalCols }, (_, cIdx) => {
       const found = monthMarks.find(m => m.col === cIdx);
@@ -2310,25 +2486,24 @@
     }).join("");
 
     const cellsMarkup = cells.map((c, idx) => {
-      if (!c.inRange) return `<div class="cal-cell empty-pad" style="width:${cellSize}px;height:${cellSize}px;"></div>`;
+      if (!c.inRange) return `<div class="cal-cell empty-pad"></div>`;
       const val = c.info ? c.info.total : 0;
-      const ratio = val / maxDay;
       const bg = val === 0 ? "var(--heat-empty)" :
-        ratio > 0.72 ? "var(--heat-l4)" :
-        ratio > 0.42 ? "var(--heat-l3)" :
-        ratio > 0.16 ? "var(--heat-l2)" : "var(--heat-l1)";
-      const delay = Math.min(480, c.col * 16 + (idx % 7) * 8);
-      return `<div class="cal-cell" data-iso="${c.iso}" style="width:${cellSize}px;height:${cellSize}px;background:${bg};--cd:${delay}ms;"></div>`;
+        val >= q85 ? "var(--heat-l4)" :
+        val >= q50 ? "var(--heat-l3)" :
+        val >= q25 ? "var(--heat-l2)" : "var(--heat-l1)";
+      const delay = Math.min(480, c.col * 12 + (idx % 7) * 6);
+      return `<div class="cal-cell" data-iso="${c.iso}" style="background:${bg};--cd:${delay}ms;"></div>`;
     }).join("");
 
     const weekdays = ["一", "", "三", "", "五", "", "日"];
     document.getElementById("calWrap").innerHTML = `
-      <div class="cal-months" style="grid-template-columns:repeat(${totalCols}, ${cellSize}px);gap:${gap}px;">${monthHeader}</div>
+      <div class="cal-months" style="grid-template-columns:repeat(${totalCols}, minmax(0, 1fr));">${monthHeader}</div>
       <div class="cal-body">
-        <div class="cal-weekdays" style="grid-template-rows:repeat(7, ${cellSize}px);gap:${gap}px;line-height:${cellSize}px;">
+        <div class="cal-weekdays">
           ${weekdays.map(w => `<span>${w}</span>`).join("")}
         </div>
-        <div class="cal-grid" style="grid-template-rows:repeat(7, ${cellSize}px);grid-auto-columns:${cellSize}px;gap:${gap}px;">
+        <div class="cal-grid" style="grid-template-columns:repeat(${totalCols}, minmax(0, 1fr));">
           ${cellsMarkup}
         </div>
       </div>
@@ -2969,6 +3144,7 @@
     lastAgg = aggregate();
     renderGrandTotal(lastAgg);
     renderModels(lastAgg);
+    renderProviders(lastAgg);
     renderBilling(lastAgg);
   }
 
@@ -2978,9 +3154,11 @@
     renderGrandTotal(lastAgg);
     renderHarnesses(lastAgg);
     renderModels(lastAgg);
+    renderProviders(lastAgg);
     renderBilling(lastAgg);
     renderPeakAndTrend(lastAgg);
     renderHeatmap(lastAgg);
+    renderTrajectory(lastAgg);
     renderPersona(lastAgg);
     renderHandoff(lastAgg);
     buildDanmaku(lastAgg);

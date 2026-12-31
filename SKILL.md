@@ -38,6 +38,9 @@ Bucket every record by `{device_id}|{YYYY-MM-DD}|{harness}|{model}`:
 - Preserve all other devices' buckets untouched.
 - Update `devices[device_id]` and append an entry to `handoff.history`.
 
+### Step 3.5: Fetch Latest Model Pricing Before Generating Report
+Before generating the final HTML report, fetch current API model pricing (for example from OpenRouter `https://openrouter.ai/api/v1/models` or official vendor pricing pages for OpenAI, Anthropic, Google Gemini, DeepSeek, Moonshot Kimi, Zhipu GLM, MiniMax, Qwen, and Xiaomi MiMo) so newly released models in the user's buckets have accurate input / output / cache-read rates.
+
 ### Step 4: Generate Liquid Glass × Bilibili-Style Annual Report
 Run:
 ```bash
